@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yago Social Posting Campaign Poster</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #05070b;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        display: block;
+        overflow: auto;
+      }
+
+      .poster {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        transform-origin: top left;
+        color: #fff;
+        background:
+          radial-gradient(circle at 9% 9%, rgba(141, 255, 0, 0.23), transparent 25%),
+          radial-gradient(circle at 90% 18%, rgba(255, 50, 190, 0.22), transparent 23%),
+          radial-gradient(circle at 88% 90%, rgba(54, 105, 255, 0.2), transparent 28%),
+          linear-gradient(135deg, #06080d 0%, #101827 48%, #040507 100%);
+      }
+
+      .poster::before {
+        content: "";
+        position: absolute;
+        inset: 24px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 34px;
+        pointer-events: none;
+      }
+
+      .poster::after {
+        content: "";
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        bottom: -8%;
+        height: 29%;
+        border-radius: 50% 50% 0 0 / 44% 44% 0 0;
+        background: rgba(9, 13, 21, 0.86);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.4;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(180deg, #000, transparent 76%);
+      }
+
+      .logo {
+        position: absolute;
+        top: 54px;
+        left: 58px;
+        display: grid;
+        place-items: center;
+        width: 136px;
+        height: 136px;
+        border: 8px solid #fff;
+        border-radius: 32px;
+        background: #030303;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+      }
+
+      .logo strong {
+        color: #8cff00;
+        font-size: 45px;
+        font-weight: 1000;
+        letter-spacing: 0;
+        text-shadow:
+          -3px -3px 0 #fff,
+          3px -3px 0 #fff,
+          -3px 3px 0 #fff,
+          3px 3px 0 #fff,
+          0 5px 0 #111;
+      }
+
+      .logo i {
+        position: absolute;
+        top: 18px;
+        right: 17px;
+        width: 34px;
+        height: 25px;
+        border: 4px solid #fff;
+        border-radius: 999px;
+        background: #ff32be;
+      }
+
+      .headline {
+        position: absolute;
+        top: 58px;
+        left: 225px;
+        right: 58px;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 14px;
+        color: #b8c4d8;
+        font-size: 26px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .kicker span {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #8cff00;
+        box-shadow: 0 0 26px rgba(140, 255, 0, 0.9);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 66px;
+        line-height: 0.98;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .subhead {
+        margin: 12px 0 0;
+        color: #eef3ff;
+        font-size: 28px;
+        font-weight: 900;
+      }
+
+      .lime {
+        color: #8cff00;
+      }
+
+      .pink {
+        color: #ff32be;
+      }
+
+      .platforms {
+        position: absolute;
+        top: 292px;
+        left: 58px;
+        right: 58px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .platform {
+        display: grid;
+        place-items: center;
+        min-height: 72px;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 28px;
+        font-weight: 1000;
+        text-transform: uppercase;
+      }
+
+      .youtube {
+        background: linear-gradient(135deg, #ff0033, #8a001a);
+      }
+
+      .tiktok {
+        background: linear-gradient(135deg, #0b1118, #00f2ea 55%, #ff0050);
+      }
+
+      .facebook {
+        background: linear-gradient(135deg, #1877f2, #0b3a91);
+      }
+
+      .instagram {
+        background: linear-gradient(135deg, #feda75, #fa7e1e 30%, #d62976 58%, #4f5bd5);
+      }
+
+      .panel {
+        position: absolute;
+        left: 58px;
+        right: 58px;
+        border-radius: 26px;
+        box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
+      }
+
+      .base {
+        top: 386px;
+        height: 414px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #101318;
+      }
+
+      .engagement {
+        top: 828px;
+        height: 264px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #101318;
+      }
+
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 68px;
+        padding: 0 34px;
+        border-radius: 26px 26px 0 0;
+        background: linear-gradient(135deg, #c8ff00, #67ff00);
+        color: #101318;
+        font-size: 31px;
+        font-weight: 1000;
+        text-transform: uppercase;
+      }
+
+      .panel-title small {
+        color: rgba(16, 19, 24, 0.64);
+        font-size: 20px;
+        font-weight: 1000;
+      }
+
+      .table {
+        padding: 12px 34px 14px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        min-height: 52px;
+        border-bottom: 1px solid #dde3ed;
+        font-size: 28px;
+        font-weight: 900;
+      }
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .label {
+        color: #20242b;
+      }
+
+      .reward {
+        color: #ff32be;
+        font-size: 37px;
+        font-weight: 1000;
+      }
+
+      .engagement .table {
+        padding-top: 12px;
+      }
+
+      .engagement .row {
+        min-height: 43px;
+        font-size: 25px;
+      }
+
+      .engagement .reward {
+        color: #3366ff;
+        font-size: 31px;
+      }
+
+      .rule {
+        position: absolute;
+        z-index: 2;
+        left: 58px;
+        right: 58px;
+        bottom: 104px;
+        min-height: 116px;
+        padding: 22px 32px;
+        border: 2px solid rgba(140, 255, 0, 0.42);
+        border-radius: 24px;
+        background: rgba(12, 18, 28, 0.92);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+      }
+
+      .rule-title {
+        margin: 0 0 10px;
+        color: #8cff00;
+        font-size: 27px;
+        font-weight: 1000;
+        text-transform: uppercase;
+      }
+
+      .rule-copy {
+        margin: 0;
+        color: #f3f7ff;
+        font-size: 29px;
+        line-height: 1.28;
+        font-weight: 900;
+      }
+
+      .footer {
+        position: absolute;
+        z-index: 2;
+        left: 58px;
+        right: 58px;
+        bottom: 42px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #aeb8c8;
+        font-size: 22px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .cta {
+        color: #111;
+        padding: 13px 20px;
+        border-radius: 12px;
+        background: #8cff00;
+        font-size: 25px;
+        font-weight: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster" aria-label="Yago social posting campaign poster">
+      <div class="grain"></div>
+
+      <div class="logo" aria-label="Yago logo">
+        <strong>yago</strong>
+        <i></i>
+      </div>
+
+      <section class="headline">
+        <p class="kicker"><span></span> Creator Growth Rewards</p>
+        <h1>Yago Social Posting Campaign</h1>
+        <p class="subhead">Post on <span class="lime">YouTube</span>, <span class="pink">TikTok</span>, Facebook, or Instagram</p>
+      </section>
+
+      <section class="platforms" aria-label="Supported social platforms">
+        <div class="platform youtube">YouTube</div>
+        <div class="platform tiktok">TikTok</div>
+        <div class="platform facebook">Facebook</div>
+        <div class="platform instagram">Instagram</div>
+      </section>
+
+      <section class="panel base" aria-label="Base posting rewards">
+        <div class="panel-title">
+          <span>Base Posting Rewards</span>
+          <small>No extra conditions</small>
+        </div>
+        <div class="table">
+          <div class="row">
+            <div class="label">Followers: 5K</div>
+            <div class="reward">20K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Followers: 10K</div>
+            <div class="reward">50K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Followers: 30K</div>
+            <div class="reward">200K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Followers: 100K</div>
+            <div class="reward">500K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Followers: 500K</div>
+            <div class="reward">1M Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Followers: 1M</div>
+            <div class="reward">2M Coins</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel engagement" aria-label="Likes and comments rewards">
+        <div class="panel-title">
+          <span>Likes + Comments Bonus</span>
+          <small>Per eligible post</small>
+        </div>
+        <div class="table">
+          <div class="row">
+            <div class="label">Likes + comments >= 100</div>
+            <div class="reward">10K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Likes + comments >= 1,000</div>
+            <div class="reward">100K Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Likes + comments >= 10,000</div>
+            <div class="reward">1M Coins</div>
+          </div>
+          <div class="row">
+            <div class="label">Likes + comments >= 30,000</div>
+            <div class="reward">2M Coins</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule" aria-label="Post requirement">
+        <p class="rule-title">Required in every post</p>
+        <p class="rule-copy">Your post content must include your Agency ID and invitation link.</p>
+      </section>
+
+      <footer class="footer">
+        <span>Yago Agency Campaign</span>
+        <span class="cta">Post. Share. Earn Coins.</span>
+      </footer>
+    </main>
+    <script>
+      function fitPoster() {
+        const poster = document.querySelector(".poster");
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1350);
+        poster.style.transform = `scale(${scale})`;
+        document.body.style.width = `${1080 * scale}px`;
+        document.body.style.height = `${1350 * scale}px`;
+      }
+
+      window.addEventListener("resize", fitPoster);
+      fitPoster();
+    </script>
+  </body>
+</html>

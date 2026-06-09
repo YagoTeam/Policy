@@ -508,6 +508,51 @@
         font-size: 13px;
       }
 
+      .poster-feature {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(120deg, #101318, #1a2231);
+      }
+
+      .poster-frame {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        max-height: 520px;
+        border: 0;
+        border-radius: 8px;
+        background: #07090d;
+      }
+
+      .poster-copy {
+        display: grid;
+        gap: 10px;
+        color: #fff;
+      }
+
+      .poster-copy b {
+        font-size: clamp(22px, 3vw, 36px);
+        line-height: 1.1;
+      }
+
+      .poster-copy span {
+        color: #cbd3df;
+      }
+
+      .poster-copy a {
+        width: fit-content;
+        margin-top: 8px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--lime);
+        color: #111;
+        font-weight: 900;
+      }
+
       .footer {
         margin: 30px 0 0;
         color: var(--muted);
@@ -564,7 +609,8 @@
         }
 
         .game-showcase,
-        .game-name-list {
+        .game-name-list,
+        .poster-feature {
           grid-template-columns: 1fr;
         }
 
@@ -764,10 +810,10 @@
               blocks: [
                 { type: "cards", className: "activity-grid", items: [
                   ["Invite event", "Referral and invitation campaign."],
-                  ["Post event", "Content posting campaign."],
-                  ["New agency reward event", "Reward campaign for new agency growth."],
                   ["More", "Additional activities may be added."]
-                ] }
+                ] },
+                { type: "poster", title: "Post event details", body: "Social posting campaign for YouTube, TikTok, Facebook, and Instagram. Rewards include follower-based base rewards, likes and comments bonuses, and a required Agency ID plus invitation link in every post.", src: "assets/yago-social-posting-campaign-poster.html", linkText: "Open poster" },
+                { type: "poster", title: "New agency event details", body: "30-day reward campaign for new agency growth, including guild income milestones, host count rewards, and final income ranking rewards.", src: "assets/agency-incentive-poster.html", linkText: "Open poster" }
               ]
             },
             {
@@ -890,6 +936,11 @@
           "Referral and invitation campaign.": "Referral at invitation campaign.",
           "Content posting campaign.": "Content posting campaign.",
           "Reward campaign for new agency growth.": "Reward campaign para sa paglago ng new agency.",
+          "Post event details": "Mga detalye ng Post event",
+          "Social posting campaign for YouTube, TikTok, Facebook, and Instagram. Rewards include follower-based base rewards, likes and comments bonuses, and a required Agency ID plus invitation link in every post.": "Social posting campaign para sa YouTube, TikTok, Facebook, at Instagram. Kasama ang follower-based base rewards, likes and comments bonuses, at kailangang Agency ID plus invitation link sa bawat post.",
+          "New agency event details": "Mga detalye ng New agency event",
+          "30-day reward campaign for new agency growth, including guild income milestones, host count rewards, and final income ranking rewards.": "30-day reward campaign para sa new agency growth, kasama ang guild income milestones, host count rewards, at final income ranking rewards.",
+          "Open poster": "Open poster",
           "Additional activities may be added.": "Maaaring magdagdag ng iba pang activities.",
           "Selected game logos are shown together as a visual preview. More games and logos can be added later.": "Pinagsama ang selected game logos bilang visual preview. Maaari pang magdagdag ng games at logos later.",
           "Planned": "Nakaplano"
@@ -919,6 +970,11 @@
           "Referral and invitation campaign.": "Referral र invitation campaign.",
           "Content posting campaign.": "Content posting campaign.",
           "Reward campaign for new agency growth.": "New agency growth का लागि reward campaign.",
+          "Post event details": "Post event details",
+          "Social posting campaign for YouTube, TikTok, Facebook, and Instagram. Rewards include follower-based base rewards, likes and comments bonuses, and a required Agency ID plus invitation link in every post.": "YouTube, TikTok, Facebook, र Instagram का लागि social posting campaign. Rewards मा follower-based base rewards, likes and comments bonuses, र प्रत्येक post मा आवश्यक Agency ID plus invitation link समावेश छन्.",
+          "New agency event details": "New agency event details",
+          "30-day reward campaign for new agency growth, including guild income milestones, host count rewards, and final income ranking rewards.": "New agency growth का लागि 30-day reward campaign, जसमा guild income milestones, host count rewards, र final income ranking rewards समावेश छन्.",
+          "Open poster": "Open poster",
           "Additional activities may be added.": "थप activities थपिन सक्छन्.",
           "Selected game logos are shown together as a visual preview. More games and logos can be added later.": "Selected game logos लाई visual preview का रूपमा सँगै देखाइएको छ. थप games र logos पछि थप्न सकिन्छ.",
           "Planned": "योजना गरिएको"
@@ -929,6 +985,7 @@
         if (next.body && dict[next.body]) next.body = dict[next.body];
         if (next.caption && dict[next.caption]) next.caption = dict[next.caption];
         if (next.note && dict[next.note]) next.note = dict[next.note];
+        if (next.linkText && dict[next.linkText]) next.linkText = dict[next.linkText];
         if (next.items) {
           next.items = next.items.map((item) => {
             if (Array.isArray(item)) return item.map((value) => dict[value] || value);
@@ -957,6 +1014,16 @@
               <b>Logo preview + more</b>
               <div class="logo-cloud">${block.logos.map(([name, src, className]) => `<img class="${className}" src="${src}" alt="${name}" loading="lazy">`).join("")}</div>
               <span>${block.note}</span>
+            </div>
+          </div>`;
+        }
+        if (block.type === "poster") {
+          return `<div class="poster-feature">
+            <iframe class="poster-frame" src="${block.src}" title="${block.title}"></iframe>
+            <div class="poster-copy">
+              <b>${block.title}</b>
+              <span>${block.body}</span>
+              <a href="${block.src}" target="_blank" rel="noreferrer">${block.linkText}</a>
             </div>
           </div>`;
         }
