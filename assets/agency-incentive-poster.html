@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yago New Agency Incentive Policy Poster</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #05070b;
+        font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      body {
+        display: block;
+        overflow: auto;
+      }
+
+      .poster {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        transform-origin: top left;
+        background:
+          radial-gradient(circle at 8% 8%, rgba(151, 255, 0, 0.2), transparent 28%),
+          radial-gradient(circle at 94% 86%, rgba(255, 53, 189, 0.18), transparent 28%),
+          radial-gradient(circle at 94% 14%, rgba(47, 101, 255, 0.15), transparent 20%),
+          linear-gradient(135deg, #07090d 0%, #111725 50%, #040507 100%);
+        color: #fff;
+      }
+
+      .wave {
+        position: absolute;
+        inset: auto -8% 0 -8%;
+        height: 27%;
+        background: #0b0f17;
+        border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+        opacity: 0.74;
+      }
+
+      .logo {
+        position: absolute;
+        top: 4.3%;
+        left: 5.4%;
+        display: grid;
+        place-items: center;
+        width: 14.2%;
+        aspect-ratio: 1;
+        border: 8px solid #fff;
+        border-radius: 28%;
+        background: #030303;
+        box-shadow: 0 22px 40px rgba(0, 0, 0, 0.38);
+      }
+
+      .logo strong {
+        color: #8cff00;
+        font-size: 48px;
+        font-weight: 1000;
+        text-shadow:
+          -3px -3px 0 #fff,
+          3px -3px 0 #fff,
+          -3px 3px 0 #fff,
+          3px 3px 0 #fff,
+          0 5px 0 #111;
+      }
+
+      .bubble {
+        position: absolute;
+        top: 18%;
+        right: 13%;
+        width: 26%;
+        height: 18%;
+        border: 5px solid #fff;
+        border-radius: 999px;
+        background: #ff35bd;
+      }
+
+      .header {
+        position: absolute;
+        top: 5.3%;
+        left: 22.5%;
+        right: 5%;
+      }
+
+      .kicker {
+        margin: 0 0 1.4%;
+        color: #aeb8c8;
+        font-size: 28px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 64px;
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin: 2% 0 0;
+        color: #d8deea;
+        font-size: 34px;
+        font-weight: 800;
+      }
+
+      .lime {
+        color: #97ff00;
+      }
+
+      .pink {
+        color: #ff35bd;
+      }
+
+      .panel {
+        position: absolute;
+        left: 5.4%;
+        right: 5.4%;
+        border-radius: 28px;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+      }
+
+      .income {
+        top: 19.3%;
+        height: 22.2%;
+        background: rgba(255, 255, 255, 0.96);
+        color: #101318;
+      }
+
+      .panel-head {
+        padding: 2.2% 3.3%;
+        border-radius: 28px 28px 0 0;
+        background: linear-gradient(135deg, #c5ff00, #62ff00);
+        color: #101318;
+        font-size: 34px;
+        font-weight: 1000;
+      }
+
+      .rows {
+        padding: 2% 3.3%;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 18px;
+        align-items: center;
+        min-height: 52px;
+        border-bottom: 1px solid #dde3ed;
+        font-size: 31px;
+        font-weight: 850;
+      }
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .reward {
+        color: #ff35bd;
+        font-size: 46px;
+        font-weight: 1000;
+      }
+
+      .highlight {
+        top: 43.5%;
+        height: 10.7%;
+        padding: 2.5% 3.3%;
+        background: #151b27;
+        border: 2px solid #273244;
+      }
+
+      .highlight-main {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 20px;
+        align-items: center;
+        font-size: 31px;
+        font-weight: 900;
+      }
+
+      .highlight .big {
+        color: #ffc247;
+        font-size: 72px;
+        font-weight: 1000;
+      }
+
+      .hint {
+        margin-top: 1.2%;
+        color: #aeb8c8;
+        font-size: 26px;
+        font-weight: 750;
+      }
+
+      .host-card {
+        top: 57%;
+        width: 43%;
+        height: 18.6%;
+        background: rgba(255, 255, 255, 0.96);
+        color: #101318;
+      }
+
+      .host-card.left {
+        left: 5.4%;
+        right: auto;
+      }
+
+      .host-card.right {
+        left: auto;
+        right: 5.4%;
+      }
+
+      .host-card .panel-head {
+        font-size: 32px;
+      }
+
+      .host-body {
+        padding: 6.6%;
+        font-size: 31px;
+        font-weight: 900;
+      }
+
+      .host-body .reward {
+        display: inline-block;
+        margin: 4% 0;
+      }
+
+      .rank-panel {
+        top: 78.2%;
+        height: 16.2%;
+        padding: 2.8% 3.3%;
+        background: rgba(255, 255, 255, 0.96);
+        color: #101318;
+      }
+
+      .rank-title {
+        font-size: 34px;
+        font-weight: 1000;
+      }
+
+      .rank-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 2.2%;
+      }
+
+      .rank-item {
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #f2f5fa;
+        font-size: 30px;
+        font-weight: 1000;
+      }
+
+      .rank-wide {
+        grid-column: span 3;
+      }
+
+      .footer {
+        position: absolute;
+        left: 5.4%;
+        right: 5.4%;
+        bottom: 2.7%;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        color: #aeb8c8;
+        font-size: 28px;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster" aria-label="Yago New Agency Incentive Policy Poster">
+      <div class="wave"></div>
+      <div class="logo"><strong>YaGo</strong><span class="bubble"></span></div>
+      <header class="header">
+        <p class="kicker">New Agency Reward</p>
+        <h1>Yago New Agency Incentive</h1>
+        <p class="subtitle">Duration: <span class="lime">30 Days</span> · Win diamond rewards 💎</p>
+      </header>
+
+      <section class="panel income">
+        <div class="panel-head">Within 30 Days · Guild Income Rewards 💰</div>
+        <div class="rows">
+          <div class="row"><span>Reach 30M guild income</span><span class="reward">1M</span><span>diamonds</span></div>
+          <div class="row"><span>Reach 50M guild income</span><span class="reward">2M</span><span>diamonds</span></div>
+          <div class="row"><span>Reach 70M guild income</span><span class="reward">3M</span><span>diamonds</span></div>
+        </div>
+      </section>
+
+      <section class="panel highlight">
+        <div class="highlight-main">
+          <span>Reach 100M guild income</span>
+          <span class="big">5M</span>
+          <span>diamonds</span>
+        </div>
+        <div class="hint">Higher guild income unlocks higher milestone rewards and final ranking rewards.</div>
+      </section>
+
+      <section class="panel host-card left">
+        <div class="panel-head">Host Count Reward 🎙️</div>
+        <div class="host-body">Reach 300 hosts<br />Reward <span class="reward">200K</span> diamonds</div>
+      </section>
+
+      <section class="panel host-card right">
+        <div class="panel-head">Host Count Reward 🚀</div>
+        <div class="host-body">Reach 1000 hosts<br />Reward <span class="reward">1M</span> diamonds</div>
+      </section>
+
+      <section class="panel rank-panel">
+        <div class="rank-title">Final · Guild Income Ranking 🏆</div>
+        <div class="rank-grid">
+          <div class="rank-item">1st Place <span class="pink">10M</span></div>
+          <div class="rank-item">2nd Place <span class="pink">5M</span></div>
+          <div class="rank-item">3rd Place <span class="pink">2M</span></div>
+          <div class="rank-item rank-wide">4th-10th Place <span class="pink">500K</span> diamonds</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Yago Agency Incentive · 30 Days</span>
+        <span>Grow together, win bigger 💎</span>
+      </footer>
+    </main>
+    <script>
+      function fitPoster() {
+        const poster = document.querySelector(".poster");
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1350);
+        poster.style.transform = `scale(${scale})`;
+        document.body.style.width = `${1080 * scale}px`;
+        document.body.style.height = `${1350 * scale}px`;
+      }
+
+      window.addEventListener("resize", fitPoster);
+      fitPoster();
+    </script>
+  </body>
+</html>
