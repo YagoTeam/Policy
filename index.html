@@ -180,6 +180,25 @@
         color: #111;
       }
 
+      html[dir="rtl"] body {
+        direction: rtl;
+      }
+
+      html[dir="rtl"] .brand,
+      html[dir="rtl"] .section-head,
+      html[dir="rtl"] .poster-copy,
+      html[dir="rtl"] .subsection,
+      html[dir="rtl"] .qa-item,
+      html[dir="rtl"] .note,
+      html[dir="rtl"] .summary-card {
+        text-align: right;
+      }
+
+      html[dir="rtl"] .note {
+        border-right: 4px solid var(--pink);
+        border-left: 0;
+      }
+
       main {
         max-width: 1180px;
         margin: 0 auto;
@@ -655,6 +674,7 @@
           <button type="button" data-lang="fil">FIL</button>
           <button type="button" data-lang="ne">NE</button>
           <button type="button" data-lang="vi">VI</button>
+          <button type="button" data-lang="ar">AR</button>
         </div>
       </div>
     </header>
@@ -881,12 +901,30 @@
             ["Activities 🎁", "Lương BD/Admin, danh sách game, chiến dịch đăng bài, sự kiện rút tiền và ưu đãi agency."]
           ],
           sections: []
+        },
+        ar: {
+          brandSub: "مركز السياسات",
+          nav: { host: "المضيف", agency: "الوكالة", coinseller: "بائع العملات", bd: "BD / Admin", game: "الألعاب", activities: "الأنشطة" },
+          hero: {
+            eyebrow: "صفحة السياسات الرسمية ✨",
+            title: "سياسات Yago",
+            body: "مركز سياسات واضح للمضيفين والوكالات وبائعي العملات وفرق BD/Admin والألعاب والأنشطة 🚀."
+          },
+          footer: "تم تنظيم معلومات سياسات Yago من مستند سياسات التطبيق المقدم 📌.",
+          summary: [
+            ["دخل المضيف 🎙️", "مستويات رواتب المضيف العادي، والراتب الأساسي المضمون للمضيف الجديد، ونسبة الهدايا، وقواعد السحب."],
+            ["نمو الوكالة 🤝", "مستويات العمولة، وصيغ دخل المضيف، وأمثلة الوكالات الفرعية، وملاحظات الدخل المؤهل."],
+            ["بائع العملات 💰", "مستويات حساب بائع العملات، ومتطلبات الفتح، وقواعد Super Seller، وقنوات الشحن."],
+            ["الأنشطة 🎁", "رواتب BD/Admin، وقائمة الألعاب، وحملات النشر، وفعاليات السحب، وحوافز الوكالات."]
+          ],
+          sections: []
         }
       };
 
       copy.fil.sections = JSON.parse(JSON.stringify(copy.en.sections));
       copy.ne.sections = JSON.parse(JSON.stringify(copy.en.sections));
       copy.vi.sections = JSON.parse(JSON.stringify(copy.en.sections));
+      copy.ar.sections = JSON.parse(JSON.stringify(copy.en.sections));
 
       const overrides = {
         fil: {
@@ -912,10 +950,18 @@
           "bd-admin": ["Lương BD / Admin 🧾", "Bảng tham khảo lương cho vai trò BD và Admin."],
           game: ["Game 🎮", "Các danh mục game hiện có gồm fish, jungle, Olympus, oceanhunt, wheel, battle và nhiều hơn nữa."],
           activities: ["Activities 🎁", "Các chiến dịch và phần thưởng dành cho người dùng app và đối tác."]
+        },
+        ar: {
+          host: ["سياسة المضيف 🎙️", "قواعد الدخل للمضيفين العاديين والمضيفين الجدد ونسبة الهدايا والسحب."],
+          agency: ["سياسة الوكالة 🤝", "قواعد العمولة لدخل الوكالة وأداء الوكالات الفرعية."],
+          coinseller: ["سياسة بائع العملات 💰", "يتم عرض مستوى بائع العملات حسب رصيد حساب بائع العملات."],
+          "bd-admin": ["راتب BD / Admin 🧾", "مرجع الرواتب لأدوار BD و Admin."],
+          game: ["الألعاب 🎮", "تشمل فئات الألعاب المتاحة Fish و Jungle و Olympus و Oceanhunt و Wheel و Battle والمزيد."],
+          activities: ["الأنشطة 🎁", "حملات ومكافآت معدة لمستخدمي التطبيق والشركاء."]
         }
       };
 
-      for (const lang of ["fil", "ne", "vi"]) {
+      for (const lang of ["fil", "ne", "vi", "ar"]) {
         copy[lang].sections = copy[lang].sections.map((section) => {
           const next = { ...section };
           const translated = overrides[lang][section.id];
@@ -1069,7 +1115,55 @@
           "Selected game logos are shown together as a visual preview. More games and logos can be added later.": "Các logo game được chọn được hiển thị cùng nhau như bản xem trước trực quan. Có thể bổ sung thêm game và logo sau.",
           "Planned": "Đã lên kế hoạch"
         };
-        const dict = lang === "fil" ? fil : lang === "ne" ? ne : vi;
+        const ar = {
+          "Normal Host": "المضيف العادي",
+          "Salary is based on recent 7-day income including today. Income requirements and hourly salary use a 1:10,000 ratio.": "يعتمد الراتب على دخل آخر 7 أيام بما في ذلك اليوم. تستخدم متطلبات الدخل والراتب بالساعة نسبة 1:10,000.",
+          "Original spreadsheet preview from the policy document.": "معاينة جدول البيانات الأصلي من مستند السياسة.",
+          "New Host": "المضيف الجديد",
+          "New hosts are entitled to a 7-day guaranteed basic salary.": "يحصل المضيفون الجدد على راتب أساسي مضمون لمدة 7 أيام.",
+          "Gift Share": "نسبة الهدايا",
+          "Normal gift share is 70%. Lucky gift share is 2%-4%.": "نسبة الهدايا العادية هي 70%. ونسبة هدايا الحظ هي 2%-4%.",
+          "Withdraw": "السحب",
+          "Daily withdrawal is supported through self withdrawal.": "يتم دعم السحب اليومي من خلال السحب الذاتي.",
+          "Agency Commission": "عمولة الوكالة",
+          "Yago offers a commission rate of up to 20% plus an extra 15% gift sharing commission.": "تقدم Yago عمولة تصل إلى 20% بالإضافة إلى عمولة إضافية بنسبة 15% من مشاركة الهدايا.",
+          "The agency commission percentage for the day is determined by gift diamonds earned by all hosts and sub-agencies in the last 30 days, excluding today.": "تحدد نسبة عمولة الوكالة اليومية حسب ألماس الهدايا الذي كسبه جميع المضيفين والوكالات الفرعية خلال آخر 30 يومًا، باستثناء اليوم.",
+          "Basic Commission from Host": "العمولة الأساسية من المضيف",
+          "Use the following formulas to calculate agency host commission.": "استخدم الصيغ التالية لحساب عمولة مضيف الوكالة.",
+          "Commission from Sub-agencies": "العمولة من الوكالات الفرعية",
+          "Your commission from a sub-agency equals Sub Agency Host Basic Income * (Your Commission Rate - Sub Agency Commission Rate).": "عمولتك من الوكالة الفرعية = الدخل الأساسي لمضيف الوكالة الفرعية * (نسبة عمولتك - نسبة عمولة الوكالة الفرعية).",
+          "Example agency relationship from the policy document.": "مثال على علاقة الوكالات من مستند السياسة.",
+          "Example": "مثال",
+          "Agency A invited B and C. B invited D. The values 50M, 30M, 60M, and 5M show host income under each agency.": "دعت الوكالة A كلًا من B و C. ودعت B الوكالة D. وتمثل القيم 50M و30M و60M و5M دخل المضيفين تحت كل وكالة.",
+          "How to open coinseller?": "كيف تفتح حساب بائع عملات؟",
+          "300 USD opens coinseller and requires 50 hosts. 1 USD = 9,900 coins.": "300 USD لفتح حساب بائع عملات ويتطلب 50 مضيفًا. 1 USD = 9,900 عملة.",
+          "How to open super coinseller?": "كيف تفتح حساب Super Coinseller؟",
+          "5,000 USD opens super coinseller, which supports selling coins to all coinsellers. 1 USD = 10,000 coins.": "5,000 USD لفتح حساب Super Coinseller، ويدعم بيع العملات لجميع بائعي العملات. 1 USD = 10,000 عملة.",
+          "How to recharge?": "كيف يتم الشحن؟",
+          "USDT / ePay / PayPal / GCash / PayMaya / Philippine Bank, etc.": "USDT / ePay / PayPal / GCash / PayMaya / البنوك الفلبينية، وغيرها.",
+          "Coinseller Opening Policy": "سياسة فتح حساب بائع العملات",
+          "Seller account opening levels include Beginner, Standard, Senior, and Super Seller. Each level has a clear USD opening requirement, coins received, coins rate, and extra support rules.": "تشمل مستويات فتح حساب البائع Beginner وStandard وSenior وSuper Seller. لكل مستوى متطلبات فتح بالدولار، وعدد عملات مستلمة، وسعر عملات، وقواعد دعم إضافية واضحة.",
+          "BD / Admin salary chart from the policy document.": "مخطط راتب BD / Admin من مستند السياسة.",
+          "Referral and invitation campaign.": "حملة الإحالة والدعوات.",
+          "$5 Withdrawal": "سحب 5 دولارات",
+          "Limited-time withdrawal opportunity for users who complete gift income and creator invite tasks.": "فرصة سحب محدودة الوقت للمستخدمين الذين يكملون مهام دخل الهدايا ودعوة المبدعين.",
+          "Creator Rewards": "مكافآت المبدعين",
+          "Post Yago-related content and earn creator reward points every Monday.": "انشر محتوى متعلقًا بـ Yago واكسب نقاط مكافآت المبدعين كل يوم اثنين.",
+          "Keep Your Agency Commission Rate on Yago": "احتفظ بنسبة عمولة وكالتك على Yago",
+          "New agencies can match their previous app commission rate on Yago for 1 month, up to 20%.": "يمكن للوكالات الجديدة مطابقة نسبة عمولتها من التطبيق السابق على Yago لمدة شهر واحد، حتى 20%.",
+          "Bring your current agency commission rate to Yago. For all new agencies, Yago offers a 1-month commission matching policy, up to 20%. This special offer ends on July 31.": "انقل نسبة عمولة وكالتك الحالية إلى Yago. لجميع الوكالات الجديدة، تقدم Yago سياسة مطابقة عمولة لمدة شهر واحد حتى 20%. ينتهي هذا العرض الخاص في 31 يوليو.",
+          "New agency incentive": "حافز الوكالات الجديدة",
+          "New agencies can complete their first 30-day goals from Jul 15, 2026 to Sep 15, 2026 and unlock up to 6M diamonds through income and valid host count rewards.": "يمكن للوكالات الجديدة إكمال أهداف أول 30 يومًا من 15 يوليو 2026 إلى 15 سبتمبر 2026 وفتح ما يصل إلى 6M ألماس من خلال مكافآت الدخل وعدد المضيفين المؤهلين.",
+          "$5 withdrawal event": "فعالية سحب 5 دولارات",
+          "A limited-time event from July 1 to October 1. Users can unlock a $5 withdrawal opportunity by completing gift income and invite creator tasks.": "فعالية محدودة الوقت من 1 يوليو إلى 1 أكتوبر. يمكن للمستخدمين فتح فرصة سحب 5 دولارات عبر إكمال مهام دخل الهدايا ودعوة المبدعين.",
+          "Yago creator rewards": "مكافآت مبدعي Yago",
+          "Post about Yago on social platforms, submit the post link and backend screenshot, and earn follower and influence rewards.": "انشر عن Yago على المنصات الاجتماعية، وأرسل رابط المنشور ولقطة شاشة من الخلفية، واكسب مكافآت المتابعين والتأثير.",
+          "Open poster": "فتح الملصق",
+          "Additional activities may be added.": "قد تتم إضافة أنشطة أخرى.",
+          "Selected game logos are shown together as a visual preview. More games and logos can be added later.": "تظهر شعارات الألعاب المختارة معًا كمعاينة مرئية. يمكن إضافة المزيد من الألعاب والشعارات لاحقًا.",
+          "Planned": "مخطط"
+        };
+        const dict = lang === "fil" ? fil : lang === "ne" ? ne : lang === "vi" ? vi : ar;
         const next = JSON.parse(JSON.stringify(block));
         if (next.title && dict[next.title]) next.title = dict[next.title];
         if (next.body && dict[next.body]) next.body = dict[next.body];
@@ -1129,6 +1223,7 @@
       function render(lang) {
         const t = copy[lang];
         document.documentElement.lang = lang === "fil" ? "fil" : lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         document.querySelectorAll("[data-i18n]").forEach((node) => {
           const keys = node.dataset.i18n.split(".");
           let value = t;
