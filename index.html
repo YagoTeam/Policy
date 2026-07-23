@@ -187,6 +187,7 @@
       html[dir="rtl"] .brand,
       html[dir="rtl"] .section-head,
       html[dir="rtl"] .poster-copy,
+      html[dir="rtl"] .promotion-policy,
       html[dir="rtl"] .subsection,
       html[dir="rtl"] .qa-item,
       html[dir="rtl"] .note,
@@ -581,6 +582,298 @@
         font-weight: 900;
       }
 
+      .promotion-policy {
+        display: grid;
+        gap: 24px;
+      }
+
+      .policy-alert {
+        display: grid;
+        gap: 10px;
+        padding: 18px;
+        border: 1px solid rgba(246, 185, 75, 0.45);
+        border-radius: 8px;
+        background: linear-gradient(120deg, #fff8e6, #fffdf7);
+        color: #4d3510;
+      }
+
+      .policy-alert b {
+        display: block;
+        font-size: 18px;
+      }
+
+      .policy-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .policy-actions a,
+      .policy-actions button {
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: #151922;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .flow-row {
+        display: grid;
+        gap: 12px;
+      }
+
+      .main-flow {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .long-flow {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .flow-step {
+        position: relative;
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--soft);
+      }
+
+      .flow-step::after {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        right: -16px;
+        z-index: 2;
+        display: grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        color: #596579;
+        font-weight: 1000;
+        transform: translateY(-50%);
+      }
+
+      html[dir="rtl"] .flow-step::after {
+        right: auto;
+        left: -16px;
+        content: "←";
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .flow-step i {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 8px;
+        background: #fff;
+        color: #111;
+        font-style: normal;
+        font-weight: 1000;
+      }
+
+      .flow-step b {
+        font-size: 17px;
+        line-height: 1.15;
+      }
+
+      .flow-step span {
+        color: #4f5867;
+        font-size: 13px;
+      }
+
+      .step-blue { border-color: rgba(51, 102, 255, 0.28); background: #eef4ff; }
+      .step-mint { border-color: rgba(15, 181, 117, 0.28); background: #effdf6; }
+      .step-green { border-color: rgba(67, 165, 0, 0.32); background: #f1ffe8; }
+      .step-gold { border-color: rgba(246, 185, 75, 0.42); background: #fff8e6; }
+      .step-navy { border-color: rgba(25, 40, 78, 0.26); background: #eef2fb; }
+      .step-yellow { border-color: rgba(246, 185, 75, 0.65); background: #fff7d8; }
+      .step-orange { border-color: rgba(239, 118, 37, 0.48); background: #fff0e6; }
+      .step-red { border-color: rgba(222, 45, 45, 0.42); background: #fff0f0; }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric-card,
+      .policy-card {
+        min-width: 0;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .metric-card b {
+        display: block;
+        color: #121821;
+        font-size: 22px;
+        line-height: 1.05;
+      }
+
+      .metric-card span,
+      .policy-card span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .policy-two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .policy-card h4,
+      .policy-poster h4 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .policy-list {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .policy-list li {
+        position: relative;
+        padding-left: 18px;
+        color: #313843;
+        font-size: 14px;
+      }
+
+      html[dir="rtl"] .policy-list li {
+        padding-right: 18px;
+        padding-left: 0;
+      }
+
+      .policy-list li::before {
+        content: "";
+        position: absolute;
+        top: 0.7em;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--lime-dark);
+      }
+
+      html[dir="rtl"] .policy-list li::before {
+        right: 0;
+        left: auto;
+      }
+
+      .policy-block {
+        display: grid;
+        gap: 14px;
+      }
+
+      .policy-block h3 {
+        margin: 0;
+        font-size: 23px;
+        line-height: 1.15;
+      }
+
+      .policy-block > p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .policy-definition {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .policy-definition summary {
+        padding: 15px 16px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .policy-definition div {
+        display: grid;
+        gap: 12px;
+        padding: 0 16px 16px;
+      }
+
+      .income-compare {
+        border: 2px solid rgba(51, 102, 255, 0.18);
+        background: linear-gradient(120deg, #f2f7ff, #fff);
+      }
+
+      .status-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .status-card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .status-card h4 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .policy-poster {
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        background:
+          radial-gradient(circle at 80% 8%, rgba(137, 255, 0, 0.18), transparent 18rem),
+          linear-gradient(135deg, #101318, #1a2642);
+        color: #fff;
+      }
+
+      .policy-poster h3 {
+        margin: 0;
+        font-size: clamp(26px, 4vw, 46px);
+        line-height: 1.05;
+      }
+
+      .policy-poster .policy-card {
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .policy-poster .policy-card h4,
+      .policy-poster .policy-list li {
+        color: #fff;
+      }
+
+      .policy-poster .policy-list li::before {
+        background: var(--lime);
+      }
+
       .footer {
         margin: 30px 0 0;
         color: var(--muted);
@@ -637,8 +930,31 @@
 
         .game-showcase,
         .game-name-list,
-        .poster-feature {
+        .poster-feature,
+        .policy-two,
+        .status-grid {
           grid-template-columns: 1fr;
+        }
+
+        .main-flow,
+        .long-flow,
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .flow-step::after {
+          top: auto;
+          right: auto;
+          bottom: -16px;
+          left: 50%;
+          content: "↓";
+          transform: translateX(-50%);
+        }
+
+        html[dir="rtl"] .flow-step::after {
+          right: auto;
+          left: 50%;
+          content: "↓";
         }
 
         .summary-card {
@@ -666,6 +982,7 @@
           <a href="#agency" data-i18n="nav.agency">Agency</a>
           <a href="#coinseller" data-i18n="nav.coinseller">Coinseller</a>
           <a href="#bd-admin" data-i18n="nav.bd">BD / Admin</a>
+          <a href="#promotion" data-i18n="nav.promotion">Promotion</a>
           <a href="#game" data-i18n="nav.game">Game</a>
           <a href="#activities" data-i18n="nav.activities">Activities</a>
         </nav>
@@ -738,6 +1055,47 @@
         }
       };
 
+      const promotionPolicyConfig = {
+        superAdmin: {
+          application: {
+            minimumDays: 30,
+            recommendedDays: 60,
+            ownIncome: 5000,
+            bdTeamIncome: 5000,
+            validSubAgencies: 10,
+            activeBDs: 3,
+            trialDays: 30
+          },
+          salary: { minimum: 500 },
+          maintenance: {
+            ownIncome: 3500,
+            bdTeamIncome: 3500,
+            activeBDs: 2
+          }
+        },
+        manager: {
+          application: {
+            minimumDays: 30,
+            recommendedDays: 60,
+            teamIncome: 15000,
+            bdTeamIncome: 10000,
+            activeBDs: 5,
+            independentBDs: 3,
+            trialDays: 30
+          },
+          salary: { minimum: 700 },
+          maintenance: {
+            teamIncome: 10000,
+            bdTeamIncome: 7000,
+            activeBDs: 4
+          }
+        },
+        validSubAgency: {
+          minimumPoints: "2M"
+        },
+        improvementDays: 30
+      };
+
       const copy = {
         en: {
           brandSub: "Policy Center",
@@ -746,6 +1104,7 @@
             agency: "Agency",
             coinseller: "Coinseller",
             bd: "BD / Admin",
+            promotion: "Promotion",
             game: "Game",
             activities: "Activities"
           },
@@ -818,8 +1177,17 @@
               ]
             },
             {
+              id: "promotion",
+              kicker: "05 / Promotion",
+              title: "Yago Promotion, Maintenance and Removal Policy",
+              intro: "BD / Admin → Super Admin → Manager",
+              blocks: [
+                { type: "promotionPolicy" }
+              ]
+            },
+            {
               id: "game",
-              kicker: "05 / Game",
+              kicker: "06 / Game",
               title: "Game 🎮",
               intro: "Available game categories include fish, jungle, Olympus, oceanhunt, wheel, battle, and more.",
               blocks: [
@@ -833,7 +1201,7 @@
             },
             {
               id: "activities",
-              kicker: "06 / Activities",
+              kicker: "07 / Activities",
               title: "Activities 🎁",
               intro: "Campaigns and rewards prepared for app users and partners.",
               blocks: [
@@ -853,7 +1221,7 @@
         },
         fil: {
           brandSub: "Sentro ng Patakaran",
-          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", game: "Game", activities: "Activities" },
+          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", promotion: "Promotion", game: "Game", activities: "Activities" },
           hero: {
             eyebrow: "Opisyal na pahina ng patakaran ✨",
             title: "Patakaran ng Yago",
@@ -870,7 +1238,7 @@
         },
         ne: {
           brandSub: "नीति केन्द्र",
-          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", game: "Game", activities: "Activities" },
+          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", promotion: "Promotion", game: "Game", activities: "Activities" },
           hero: {
             eyebrow: "आधिकारिक नीति पृष्ठ ✨",
             title: "Yago नीति",
@@ -887,7 +1255,7 @@
         },
         vi: {
           brandSub: "Trung tâm chính sách",
-          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", game: "Game", activities: "Activities" },
+          nav: { host: "Host", agency: "Agency", coinseller: "Coinseller", bd: "BD / Admin", promotion: "Promotion", game: "Game", activities: "Activities" },
           hero: {
             eyebrow: "Trang chính sách chính thức ✨",
             title: "Chính sách Yago",
@@ -904,7 +1272,7 @@
         },
         ar: {
           brandSub: "مركز السياسات",
-          nav: { host: "المضيف", agency: "الوكالة", coinseller: "بائع العملات", bd: "BD / Admin", game: "الألعاب", activities: "الأنشطة" },
+          nav: { host: "المضيف", agency: "الوكالة", coinseller: "بائع العملات", bd: "BD / Admin", promotion: "الترقية", game: "الألعاب", activities: "الأنشطة" },
           hero: {
             eyebrow: "صفحة السياسات الرسمية ✨",
             title: "سياسات Yago",
@@ -932,6 +1300,7 @@
           agency: ["Patakaran ng Agency 🤝", "Commission rules para sa agency income at sub-agency performance."],
           coinseller: ["Patakaran ng Coinseller 💰", "Ang coinseller level ay ipinapakita batay sa account balance ng coinseller."],
           "bd-admin": ["BD / Admin Salary 🧾", "Salary reference para sa BD at Admin roles."],
+          promotion: ["Yago Promotion, Maintenance and Removal Policy", "BD / Admin → Super Admin → Manager"],
           game: ["Game 🎮", "Kasama sa available game categories ang fish, jungle, Olympus, oceanhunt, wheel, battle, at marami pa."],
           activities: ["Activities 🎁", "Mga campaign at reward na inihanda para sa app users at partners."]
         },
@@ -940,6 +1309,7 @@
           agency: ["Agency नीति 🤝", "Agency income र sub-agency performance का commission rules."],
           coinseller: ["Coinseller नीति 💰", "Coinseller level coinseller account balance अनुसार देखाइन्छ."],
           "bd-admin": ["BD / Admin Salary 🧾", "BD र Admin role का लागि salary reference."],
+          promotion: ["Yago Promotion, Maintenance and Removal Policy", "BD / Admin → Super Admin → Manager"],
           game: ["Game 🎮", "उपलब्ध game categories मा fish, jungle, Olympus, oceanhunt, wheel, battle, र थप games समावेश छन्."],
           activities: ["Activities 🎁", "App users र partners का लागि तयार campaign र rewards."]
         },
@@ -948,6 +1318,7 @@
           agency: ["Chính sách Agency 🤝", "Quy định hoa hồng cho thu nhập agency và hiệu suất sub-agency."],
           coinseller: ["Chính sách Coinseller 💰", "Cấp coinseller được hiển thị dựa trên số dư tài khoản coinseller."],
           "bd-admin": ["Lương BD / Admin 🧾", "Bảng tham khảo lương cho vai trò BD và Admin."],
+          promotion: ["Chính sách thăng cấp, duy trì và loại bỏ của Yago", "BD / Admin → Super Admin → Manager"],
           game: ["Game 🎮", "Các danh mục game hiện có gồm fish, jungle, Olympus, oceanhunt, wheel, battle và nhiều hơn nữa."],
           activities: ["Activities 🎁", "Các chiến dịch và phần thưởng dành cho người dùng app và đối tác."]
         },
@@ -956,6 +1327,7 @@
           agency: ["سياسة الوكالة 🤝", "قواعد العمولة لدخل الوكالة وأداء الوكالات الفرعية."],
           coinseller: ["سياسة بائع العملات 💰", "يتم عرض مستوى بائع العملات حسب رصيد حساب بائع العملات."],
           "bd-admin": ["راتب BD / Admin 🧾", "مرجع الرواتب لأدوار BD و Admin."],
+          promotion: ["سياسة الترقية والمحافظة والإزالة في Yago", "BD / Admin → Super Admin → Manager"],
           game: ["الألعاب 🎮", "تشمل فئات الألعاب المتاحة Fish و Jungle و Olympus و Oceanhunt و Wheel و Battle والمزيد."],
           activities: ["الأنشطة 🎁", "حملات ومكافآت معدة لمستخدمي التطبيق والشركاء."]
         }
@@ -1184,6 +1556,339 @@
         return `<div class="table-wrap"><table><thead><tr>${table.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       }
 
+      function money(value) {
+        return `$${Number(value).toLocaleString("en-US")}`;
+      }
+
+      function listHtml(items) {
+        return `<ul class="policy-list">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      }
+
+      function metricHtml(items) {
+        return `<div class="metric-grid">${items.map(([value, label]) => `<div class="metric-card"><b>${value}</b><span>${label}</span></div>`).join("")}</div>`;
+      }
+
+      function flowHtml(items, className = "main-flow") {
+        return `<div class="flow-row ${className}">${items.map((item) => `<div class="flow-step ${item.color}"><i>${item.icon}</i><b>${item.title}</b><span>${item.body}</span></div>`).join("")}</div>`;
+      }
+
+      function policyCard(title, items, extraClass = "") {
+        return `<div class="policy-card ${extraClass}"><h4>${title}</h4>${listHtml(items)}</div>`;
+      }
+
+      function promotionPolicyHtml() {
+        const cfg = promotionPolicyConfig;
+        const superAdminMetrics = [
+          [`${cfg.superAdmin.application.minimumDays}+ Days`, "As Yago BD/Admin"],
+          [money(cfg.superAdmin.application.ownIncome), "Own/direct income"],
+          [`${cfg.superAdmin.application.validSubAgencies}+`, "Valid Sub-agencies"],
+          [money(cfg.superAdmin.application.bdTeamIncome), "BD team income"],
+          [`${cfg.superAdmin.application.activeBDs}+`, "Active BDs"],
+          ["Interview", "Official review required"],
+          [`${cfg.superAdmin.application.trialDays}-Day Trial`, "Trial Super Admin period"],
+          [`From ${money(cfg.superAdmin.salary.minimum)}`, "Salary after approval"]
+        ];
+        const managerMetrics = [
+          [`${cfg.manager.application.minimumDays}+ Days`, "As approved Super Admin"],
+          [money(cfg.manager.application.teamIncome), "Team/regional income"],
+          [money(cfg.manager.application.bdTeamIncome), "BD team income"],
+          [`${cfg.manager.application.activeBDs}+`, "Active BDs"],
+          ["Team Management", "Training ability required"],
+          ["Interview", "Official review required"],
+          [`${cfg.manager.application.trialDays}-Day Trial`, "Trial Manager period"],
+          [`From ${money(cfg.manager.salary.minimum)}`, "Salary after approval"]
+        ];
+
+        return `<div class="promotion-policy">
+          <div class="policy-alert">
+            <b>Promotion is not automatic.</b>
+            <span>Meeting the requirements only allows a member to apply for promotion. All promotions require performance verification, an interview, a trial period and final approval from Yago.</span>
+            <div class="policy-actions">
+              <a href="#bd-admin">View BD/Admin Policy</a>
+              <button type="button" onclick="window.print()">Print Policy</button>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Promotion Path</h3>
+            ${flowHtml([
+              { icon: "1", title: "BD / Admin", body: "Apply under the existing Yago BD or Admin policy.", color: "step-blue" },
+              { icon: "2", title: "Trial Super Admin", body: "Complete trial after meeting requirements and interview.", color: "step-mint" },
+              { icon: "3", title: "Super Admin", body: "Train BD/Admin members and continue recruitment.", color: "step-green" },
+              { icon: "4", title: "Trial Manager", body: "Complete trial after Super Admin results are verified.", color: "step-gold" },
+              { icon: "5", title: "Manager", body: "Manage regional teams, training, KPIs and recruitment.", color: "step-navy" }
+            ])}
+          </div>
+
+          <div class="policy-block">
+            <h3>Apply for Super Admin</h3>
+            <p>A Yago BD or Admin may apply for Super Admin after meeting all requirements below.</p>
+            ${metricHtml(superAdminMetrics)}
+            <div class="policy-two">
+              ${policyCard("Super Admin Requirements", [
+                `Work as a Yago BD or Admin for at least ${cfg.superAdmin.application.minimumDays} days.`,
+                `A full ${cfg.superAdmin.application.recommendedDays}-day performance review is recommended.`,
+                `Own or directly managed Sub-agency income must reach at least ${money(cfg.superAdmin.application.ownIncome)}.`,
+                `Have at least ${cfg.superAdmin.application.validSubAgencies} Valid Sub-agencies.`,
+                `Sub-agency income under the applicant's BD team must reach at least ${money(cfg.superAdmin.application.bdTeamIncome)}.`,
+                `Have at least ${cfg.superAdmin.application.activeBDs} Active BDs.`,
+                "Be able to recruit Agencies and BDs independently.",
+                "Be able to train and manage BD and Admin members.",
+                "Have no serious violations, fake data or major complaints.",
+                "Pass the official Super Admin interview.",
+                `Complete a ${cfg.superAdmin.application.trialDays}-day Trial Super Admin period.`,
+                "Sign the required agreement or contract after approval."
+              ])}
+              ${policyCard("Super Admin Responsibilities", [
+                "Recruit new Agencies.",
+                "Recruit new BDs.",
+                "Train BD and Admin members.",
+                "Follow up BD recruitment progress.",
+                "Support BDs in developing Sub-agencies.",
+                "Maintain important Agency groups.",
+                "Explain Yago policies correctly.",
+                "Collect market and Agency feedback.",
+                "Complete recruitment targets.",
+                "Submit required work reports.",
+                "Use assigned permissions correctly.",
+                "A Super Admin must continue recruitment work. Super Admin is not only an honorary title."
+              ])}
+            </div>
+            <div class="note">The minimum basic salary for an approved Super Admin starts from ${money(cfg.superAdmin.salary.minimum)} per month. Reaching the performance numbers does not automatically activate the salary. The salary starts only after the interview, trial period, final approval and contract confirmation.</div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Apply for Manager</h3>
+            <p>A Super Admin may apply for Manager after meeting all requirements below.</p>
+            ${metricHtml(managerMetrics)}
+            <div class="policy-two">
+              ${policyCard("Manager Requirements", [
+                `Work as an approved Yago Super Admin for at least ${cfg.manager.application.minimumDays} days.`,
+                `A full ${cfg.manager.application.recommendedDays}-day Super Admin performance review is recommended.`,
+                `Total Sub-agency income under the applicant's team or assigned region must reach at least ${money(cfg.manager.application.teamIncome)}.`,
+                `Sub-agency income generated under the applicant's BD team must reach at least ${money(cfg.manager.application.bdTeamIncome)}.`,
+                `Have at least ${cfg.manager.application.activeBDs} Active BDs.`,
+                `At least ${cfg.manager.application.independentBDs} BDs should be able to recruit and maintain Agencies independently.`,
+                "Be able to recruit Agencies and BDs continuously.",
+                "Be able to train and manage BD, Admin and Agency members.",
+                "Be able to create regional work plans.",
+                "Be able to supervise team KPIs.",
+                "Be able to handle more complex Agency issues.",
+                "Have no serious violations, fake data, major complaints or permission abuse.",
+                "Pass the official Manager interview.",
+                `Complete a ${cfg.manager.application.trialDays}-day Trial Manager period.`,
+                "Sign the required agreement or contract after approval."
+              ])}
+              ${policyCard("Manager Responsibilities", [
+                "Manage Agencies in the assigned country or region.",
+                "Manage Super Admin, Admin and BD members.",
+                "Continue recruiting Agencies and BDs.",
+                "Train Super Admin, Admin and BD members.",
+                "Create monthly regional work plans.",
+                "Supervise recruitment targets and team KPIs.",
+                "Maintain important Agencies.",
+                "Organize team training.",
+                "Handle complex Agency issues.",
+                "Collect local market information.",
+                "Submit regional work reports.",
+                "Use assigned Manager permissions correctly.",
+                "A Manager must continue recruitment work. Manager is a working position, not only a title."
+              ])}
+            </div>
+            <div class="note">The minimum basic salary for an approved Manager starts from ${money(cfg.manager.salary.minimum)} per month. Reaching the performance numbers does not automatically activate the salary. The salary starts only after the interview, trial period, final approval and contract confirmation.</div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Key Definitions</h3>
+            <details class="policy-definition" open>
+              <summary>What is a Valid Sub-agency?</summary>
+              <div>${listHtml([
+                "Have a real binding relationship with the applicant or the applicant's BD.",
+                "Have real Agency, Host or user operations.",
+                `Generate at least ${cfg.validSubAgency.minimumPoints} Points during the review period.`,
+                "Have no fake activity, cheating or manipulated income.",
+                "Not be a duplicated or intentionally divided Agency created only to meet promotion requirements.",
+                "Have income confirmed by the Yago system.",
+                "Pass additional verification if requested by Yago."
+              ])}<div class="note">Multiple Sub-agencies controlled by the same person may be combined or rejected if they are created only to meet promotion requirements.</div></div>
+            </details>
+            <details class="policy-definition">
+              <summary>What is an Active BD?</summary>
+              <div>${listHtml([
+                "Be recruited or mainly trained by the applicant.",
+                "Officially participate in Yago BD work.",
+                "Perform actual Agency or Sub-agency recruitment.",
+                "Have real Sub-agencies.",
+                "Generate actual Sub-agency income during the review period.",
+                "Reply to work messages normally.",
+                "Understand and explain Yago policies correctly.",
+                "Have no serious violation record."
+              ])}<div class="note">A person who only holds the BD title but has no actual work or performance will not be counted as an Active BD.</div></div>
+            </details>
+            <div class="policy-card income-compare">
+              <h4>What Does BD Team Income Mean?</h4>
+              <span>BD Team Income means the Sub-agency income generated under the BDs recruited, trained and continuously managed by the applicant. It is different from Own/Direct Sub-agency Income.</span>
+              <div class="policy-two" style="margin-top: 12px;">
+                ${policyCard("Can Count", [
+                  "Income from BDs directly recruited by the applicant.",
+                  "Income from BDs mainly trained by the applicant.",
+                  "Income from BDs continuously managed by the applicant.",
+                  "Income confirmed by Yago."
+                ])}
+                ${policyCard("Cannot Count", [
+                  "Temporarily transferred BDs or Sub-agencies.",
+                  "Fake BDs or fake Agencies.",
+                  "Duplicate Agencies.",
+                  "Manipulated income or cheating activity.",
+                  "Income that cannot be verified.",
+                  "Teams moved only to meet promotion requirements."
+                ])}
+              </div>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Trial Period</h3>
+            <div class="policy-two">
+              ${policyCard("Trial Super Admin", [
+                `The Trial Super Admin period lasts ${cfg.superAdmin.application.trialDays} days.`,
+                "Continue recruiting Agencies.",
+                "Recruit new BDs.",
+                "Train BD and Admin members.",
+                "Follow up BD performance.",
+                "Complete assigned recruitment targets.",
+                "Submit required reports.",
+                "Use limited permissions correctly."
+              ])}
+              ${policyCard("Trial Manager", [
+                `The Trial Manager period lasts ${cfg.manager.application.trialDays} days.`,
+                "Manage the assigned team or region.",
+                "Continue recruiting Agencies and BDs.",
+                "Train the team.",
+                "Supervise team KPIs.",
+                "Maintain important Agencies.",
+                "Submit regional reports.",
+                "Use Manager permissions correctly."
+              ])}
+            </div>
+            <div class="note">Failing the trial period means the applicant returns to the previous approved position.</div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Keep Your Position</h3>
+            <p>Super Admin and Manager are not permanent honorary titles. Members must continue meeting performance and work requirements.</p>
+            <div class="policy-two">
+              ${policyCard("Super Admin Maintenance Requirements", [
+                `Own or directly managed Sub-agency income must remain at least ${money(cfg.superAdmin.maintenance.ownIncome)}.`,
+                `BD team Sub-agency income must remain at least ${money(cfg.superAdmin.maintenance.bdTeamIncome)}.`,
+                `Maintain at least ${cfg.superAdmin.maintenance.activeBDs} Active BDs.`,
+                "Continue recruitment work.",
+                "Complete assigned training and support work.",
+                "Submit required reports.",
+                "Follow Yago policies."
+              ])}
+              ${policyCard("Manager Maintenance Requirements", [
+                `Team or regional Sub-agency income must remain at least ${money(cfg.manager.maintenance.teamIncome)}.`,
+                `BD team Sub-agency income must remain at least ${money(cfg.manager.maintenance.bdTeamIncome)}.`,
+                `Maintain at least ${cfg.manager.maintenance.activeBDs} Active BDs.`,
+                "Continue recruitment work.",
+                "Complete regional management work.",
+                "Complete team training.",
+                "Submit required reports.",
+                "Follow Yago policies."
+              ])}
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Warning, Downgrade and Removal</h3>
+            <div class="status-grid">
+              <div class="status-card step-yellow"><h4>Yellow Warning</h4>${listHtml([
+                "One month below the maintenance requirement.",
+                "Poor work performance.",
+                "Failure to complete recruitment or training tasks.",
+                "Repeatedly missing important work messages.",
+                "Failure to submit required reports.",
+                `Enter a ${cfg.improvementDays}-day improvement period while keeping the current position temporarily.`
+              ])}</div>
+              <div class="status-card step-orange"><h4>Downgrade</h4>${listHtml([
+                "Two consecutive months below the maintenance requirements.",
+                `Failure to improve during the ${cfg.improvementDays}-day improvement period.`,
+                "Keeping the title without doing actual work.",
+                "Failure to train or manage the team.",
+                "Repeatedly providing incorrect Yago policy information.",
+                "Downgrade route: Manager → Super Admin; Super Admin → Admin or BD."
+              ])}</div>
+              <div class="status-card step-red"><h4>Immediate Removal</h4>${listHtml([
+                "Fake income data, fake BDs or fake Sub-agencies.",
+                "Cheating or manipulated activity.",
+                "Scamming users or collecting unauthorized fees.",
+                "Promoting another app using a Yago position.",
+                "Leaking internal information.",
+                "Abusing backend permissions.",
+                "Making unauthorized salary, reward or policy promises.",
+                "Seriously damaging Yago or its users.",
+                "Immediate removal does not require a warning period."
+              ])}</div>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>Promotion and Removal Flow</h3>
+            ${flowHtml([
+              { icon: "1", title: "BD / Admin", body: "Start from existing policy.", color: "step-blue" },
+              { icon: "2", title: "Meet Super Admin Requirements", body: "Numbers and work quality verified.", color: "step-mint" },
+              { icon: "3", title: "Interview", body: "Official Super Admin interview.", color: "step-gold" },
+              { icon: "4", title: "30-Day Trial Super Admin", body: "Trial before final approval.", color: "step-green" },
+              { icon: "5", title: "Super Admin", body: "Approved working position.", color: "step-green" },
+              { icon: "6", title: "Meet Manager Requirements", body: "Regional/team performance verified.", color: "step-gold" },
+              { icon: "7", title: "Interview", body: "Official Manager interview.", color: "step-gold" },
+              { icon: "8", title: "30-Day Trial Manager", body: "Trial before final approval.", color: "step-navy" },
+              { icon: "9", title: "Manager", body: "Approved leadership position.", color: "step-navy" }
+            ], "long-flow")}
+            ${flowHtml([
+              { icon: "✓", title: "Performance Meets Requirements", body: "Keep Position", color: "step-green" },
+              { icon: "!", title: "1 Month Below Requirement", body: `Yellow Warning → ${cfg.improvementDays}-Day Improvement Period`, color: "step-yellow" },
+              { icon: "↓", title: "2 Consecutive Months Below Requirement", body: "Downgrade", color: "step-orange" },
+              { icon: "×", title: "Fake Data / Scam / Competitor Promotion / Permission Abuse", body: "Immediate Removal", color: "step-red" }
+            ], "long-flow")}
+          </div>
+
+          <div class="policy-poster">
+            <h3>Yago Promotion Path</h3>
+            <div class="policy-two">
+              ${policyCard("Super Admin", [
+                `${cfg.superAdmin.application.minimumDays}+ days as BD/Admin.`,
+                `${money(cfg.superAdmin.application.ownIncome)} own/direct income.`,
+                `${cfg.superAdmin.application.validSubAgencies} Valid Sub-agencies.`,
+                `${money(cfg.superAdmin.application.bdTeamIncome)} BD team income.`,
+                `${cfg.superAdmin.application.activeBDs} Active BDs.`,
+                "Interview and 30-day trial.",
+                `Salary from ${money(cfg.superAdmin.salary.minimum)} after approval.`
+              ])}
+              ${policyCard("Manager", [
+                `${cfg.manager.application.minimumDays}+ days as Super Admin.`,
+                `${money(cfg.manager.application.teamIncome)} team/regional income.`,
+                `${money(cfg.manager.application.bdTeamIncome)} BD team income.`,
+                `${cfg.manager.application.activeBDs} Active BDs.`,
+                "Team management ability.",
+                "Interview and 30-day trial.",
+                `Salary from ${money(cfg.manager.salary.minimum)} after approval.`
+              ])}
+              ${policyCard("Maintenance", [
+                `Super Admin: ${money(cfg.superAdmin.maintenance.ownIncome)} own/direct income, ${money(cfg.superAdmin.maintenance.bdTeamIncome)} BD team income, ${cfg.superAdmin.maintenance.activeBDs} Active BDs.`,
+                `Manager: ${money(cfg.manager.maintenance.teamIncome)} team/regional income, ${money(cfg.manager.maintenance.bdTeamIncome)} BD team income, ${cfg.manager.maintenance.activeBDs} Active BDs.`
+              ])}
+              ${policyCard("Result", [
+                "1 month below requirement: Yellow Warning.",
+                "2 consecutive months below requirement: Downgrade.",
+                "Serious violation: Immediate Removal."
+              ])}
+            </div>
+          </div>
+        </div>`;
+      }
+
       function blockHtml(block) {
         if (block.type === "sub") return `<div class="subsection"><h3>${block.title}</h3><p>${block.body}</p></div>`;
         if (block.type === "table") return tableHtml(block.table);
@@ -1217,6 +1922,7 @@
         if (block.type === "cards") {
           return `<div class="${block.className}">${block.items.map(([title, text]) => `<div class="activity-card"><b>${title}</b><span>${text}</span></div>`).join("")}</div>`;
         }
+        if (block.type === "promotionPolicy") return promotionPolicyHtml();
         return "";
       }
 
